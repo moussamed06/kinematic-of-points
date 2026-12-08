@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinematics of the Point Particle — visual guide</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root{--navy:#1f3b73;--vel:#e07b00;--acc:#c0392b;--bas:#2e8b57;--pur:#7d3c98;--soft:#f3f6fb;--ink:#1d2433;--muted:#5b6475}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);line-height:1.6;background:#fff}
+  header{background:var(--navy);color:#fff;padding:2.2rem 1.2rem 1.6rem;text-align:center}
+  header h1{margin:0;font-size:2rem;letter-spacing:.3px}
+  header p{margin:.4rem 0 0;opacity:.85}
+  header a.pdf{display:inline-block;margin-top:1rem;background:#fff;color:var(--navy);padding:.45rem 1rem;border-radius:4px;text-decoration:none;font-family:system-ui,sans-serif;font-size:.9rem;font-weight:600}
+  nav{position:sticky;top:0;background:#fff;border-bottom:1px solid #dde3ee;z-index:10;overflow-x:auto;white-space:nowrap;font-family:system-ui,sans-serif;font-size:.88rem}
+  nav a{display:inline-block;padding:.7rem .8rem;color:var(--navy);text-decoration:none}
+  nav a:hover{background:var(--soft)}
+  main{max-width:860px;margin:0 auto;padding:1rem 1.2rem 4rem}
+  h2{color:var(--navy);border-bottom:2px solid var(--navy);padding-bottom:.25rem;margin-top:3rem}
+  h3{color:var(--navy);margin-top:2rem}
+  .tag{float:right;font-family:system-ui,sans-serif;font-size:.75rem;color:var(--navy);background:var(--soft);padding:.15rem .5rem;border-radius:3px;margin-top:.35rem}
+  figure{margin:1.2rem 0;text-align:center}
+  figure img{max-width:100%;height:auto}
+  figure.sm img{max-width:420px}
+  .box{border-left:4px solid var(--navy);background:var(--soft);padding:.7rem 1rem;margin:1.2rem 0;border-radius:0 4px 4px 0}
+  .box.trap{border-color:var(--acc);background:#fbefee}
+  .box.method{border-color:var(--bas);background:#eef7f1}
+  .box b.t{display:block;font-family:system-ui,sans-serif;font-size:.8rem;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.2rem}
+  .box.trap b.t{color:var(--acc)} .box.method b.t{color:var(--bas)} .box b.t{color:var(--navy)}
+  .legend span{font-weight:bold}
+  table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}
+  th,td{border-bottom:1px solid #dde3ee;padding:.4rem .5rem;text-align:left}
+  th{color:var(--navy)}
+  details{border:1px solid #dde3ee;border-radius:4px;padding:.4rem .9rem;margin:.8rem 0}
+  details[open]{background:#fcfdff}
+  summary{cursor:pointer;font-weight:bold;color:var(--navy);padding:.2rem 0}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.2rem 0}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:2rem 1rem;border-top:1px solid #dde3ee}
+  @media (max-width:600px){header h1{font-size:1.5rem}.tag{float:none;display:inline-block}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Kinematics of the Point Particle</h1>
+  <p>A visual guide to the course (copybook pp. 1–13), TD 1 and the Devoir</p>
+  <a class="pdf" href="kinematics-guide.pdf">Download the full PDF</a>
+</header>
+<nav>
+  <a href="#vectors">Vectors</a><a href="#operators">Operators</a><a href="#kinematics">Kinematics</a><a href="#frenet">Frenet</a><a href="#coords">Coordinates</a><a href="#motions">Motions</a><a href="#relative">Relative motion</a><a href="#td">TD 1</a><a href="#devoir">Devoir</a><a href="#sheet">Formula sheet</a>
+</nav>
+<main>
+
+<div class="box">
+<b class="t">How to read this</b>
+Notation follows the copybook: acceleration is $\vec\gamma$, the cross product is $\wedge$, and the Frenet base is $(\vec T,\vec N)$. A dot means a time derivative: $\dot\theta=\theta'$.
+<div class="legend">Colours in every drawing: <span style="color:var(--navy)">blue = position</span>, <span style="color:var(--vel)">orange = velocity</span>, <span style="color:var(--acc)">red = acceleration</span>, <span style="color:var(--bas)">green</span>/<span style="color:var(--pur)">purple</span> = base vectors.</div>
+</div>
+
+<!-- ================= VECTORS -->
+<h2 id="vectors">1. Operations on vectors <span class="tag">copybook p. 1–2</span></h2>
+<h3>Dot product</h3>
+<p>$$\vec u\cdot\vec v=uv\cos\alpha=x_1x_2+y_1y_2+z_1z_2$$
+The dot product is the length of $\vec u$ times the <em>shadow</em> of $\vec v$ on it. Perpendicular vectors have no shadow, so their dot product is $0$.</p>
+<figure class="sm"><img src="figs/dot.svg" alt="dot product as a projection"></figure>
+
+<h3>Cross product</h3>
+<p>$\vec u\wedge\vec v$ is perpendicular to both vectors (right-hand rule), and its length $uv\sin\alpha$ is the area of the parallelogram built on them.</p>
+<figure class="sm"><img src="figs/cross.svg" alt="cross product"></figure>
+<div class="box method"><b class="t">Method: determinant</b>
+$$\vec u\wedge\vec v=\begin{vmatrix}\vec i&\vec j&\vec k\\x_1&y_1&z_1\\x_2&y_2&z_2\end{vmatrix}=(y_1z_2-z_1y_2)\vec i-(x_1z_2-z_1x_2)\vec j+(x_1y_2-y_1x_2)\vec k$$
+Watch the minus sign on $\vec j$. Copybook example: $(1,3,2)\wedge(2,-1,2)=8\vec i+2\vec j-7\vec k$, with norm $\sqrt{117}$. ✓</div>
+
+<h3>Mixed product and double cross product</h3>
+<p>$|\vec v_1\cdot(\vec v_2\wedge\vec v_3)|$ is the <b>volume</b> of the box built on the three vectors, so it is unchanged by a cyclic permutation. If it equals $0$, the vectors are coplanar.
+$$\vec a\wedge(\vec b\wedge\vec c)=(\vec a\cdot\vec c)\,\vec b-(\vec a\cdot\vec b)\,\vec c$$</p>
+<figure class="sm"><img src="figs/mixed.svg" alt="mixed product volume"></figure>
+
+<!-- ================= OPERATORS -->
+<h2 id="operators">2. grad, div, rot, Laplacian <span class="tag">copybook p. 2–4</span></h2>
+<p>All four operators come from $\vec\nabla=\partial_x\vec i+\partial_y\vec j+\partial_z\vec k$.</p>
+<table>
+<tr><th>Operator</th><th>Gives</th><th>Meaning</th></tr>
+<tr><td>$\overrightarrow{\text{grad}}\,f=(\partial_xf,\partial_yf,\partial_zf)$</td><td>vector</td><td>direction of steepest increase</td></tr>
+<tr><td>$\text{div}\,\vec v=\partial_xv_x+\partial_yv_y+\partial_zv_z$</td><td>scalar</td><td>outflow (source strength)</td></tr>
+<tr><td>$\overrightarrow{\text{rot}}\,\vec v=\vec\nabla\wedge\vec v$</td><td>vector</td><td>local swirl</td></tr>
+<tr><td>$\Delta f=\partial_x^2f+\partial_y^2f+\partial_z^2f$</td><td>scalar</td><td>$f$ compared to its neighbours</td></tr>
+</table>
+<figure class="sm"><img src="figs/grad.svg" alt="gradient perpendicular to level lines"></figure>
+<figure><img src="figs/divcurl.svg" alt="divergence and curl fields"></figure>
+<div class="box method"><b class="t">Method: rot without mistakes</b>
+$$\overrightarrow{\text{rot}}\,\vec v=\Big(\tfrac{\partial v_z}{\partial y}-\tfrac{\partial v_y}{\partial z}\Big)\vec i+\Big(\tfrac{\partial v_x}{\partial z}-\tfrac{\partial v_z}{\partial x}\Big)\vec j+\Big(\tfrac{\partial v_y}{\partial x}-\tfrac{\partial v_x}{\partial y}\Big)\vec k$$
+The vector Laplacian applies $\Delta$ to each component: $\Delta\vec v=(\Delta v_x,\Delta v_y,\Delta v_z)$.</div>
+<div class="box trap"><b class="t">Exam trap</b>A divergence is a <b>scalar</b>, so it never contains $\vec i,\vec j,\vec k$. In a partial derivative, every other variable is a constant: $\partial_y e^{yz}=z\,e^{yz}$.</div>
+
+<!-- ================= KINEMATICS -->
+<h2 id="kinematics">3. Position, velocity, acceleration <span class="tag">copybook p. 4</span></h2>
+<p>$$\overrightarrow{OM}=x\vec i+y\vec j+z\vec k,\qquad \vec v=\frac{d\overrightarrow{OM}}{dt},\qquad \vec\gamma=\frac{d\vec v}{dt}=\frac{d^2\overrightarrow{OM}}{dt^2}$$
+As $\Delta t\to0$, the chord $M_1M_2$ becomes the tangent, so $\vec v$ is <b>always tangent</b> to the trajectory. To find the trajectory equation, eliminate $t$.</p>
+<figure class="sm"><img src="figs/traj.svg" alt="average and instantaneous velocity"></figure>
+<div class="box"><b class="t">Accelerating or decelerating?</b>Look at the sign of $\vec v\cdot\vec\gamma$: positive means accelerated, negative means decelerated.</div>
+
+<!-- ================= FRENET -->
+<h2 id="frenet">4. Frenet frame <span class="tag">copybook p. 5</span></h2>
+<p>$$\vec v=v\,\vec T,\qquad \vec\gamma=\underbrace{\frac{dv}{dt}}_{\gamma_T}\vec T+\underbrace{\frac{v^2}{\rho}}_{\gamma_N}\vec N$$
+$\gamma_T$ changes the <b>speed</b> and $\gamma_N$ changes the <b>direction</b>. $\vec N$ points inside the curve, toward the centre of the osculating circle of radius $\rho$.</p>
+<figure class="sm"><img src="figs/frenet.svg" alt="Frenet frame and osculating circle"></figure>
+<div class="box method"><b class="t">Method</b>
+$\gamma_T=\dfrac{dv}{dt}=\dfrac{\vec v\cdot\vec\gamma}{v}$, &nbsp; $\gamma_N=\sqrt{\gamma^2-\gamma_T^2}=\dfrac{\|\vec v\wedge\vec\gamma\|}{v}$, &nbsp; $\rho=\dfrac{v^2}{\gamma_N}=\dfrac{v^3}{\|\vec v\wedge\vec\gamma\|}$</div>
+
+<!-- ================= COORDINATES -->
+<h2 id="coords">5. Coordinate systems <span class="tag">copybook p. 5–8</span></h2>
+<h3>Polar and cylindrical: the base turns</h3>
+<figure><img src="figs/polar.svg" alt="polar base and its derivative"></figure>
+<div class="box"><b class="t">The one trick</b>
+$$\frac{d\vec u_\rho}{dt}=\dot\varphi\,\vec u_\varphi,\qquad \frac{d\vec u_\varphi}{dt}=-\dot\varphi\,\vec u_\rho$$
+Differentiating a unit vector turns it by $+90^\circ$ and multiplies it by the angular speed.</div>
+<p>$$\overrightarrow{OM}=\rho\,\vec u_\rho+z\,\vec k,\qquad \vec v=\dot\rho\,\vec u_\rho+\rho\dot\varphi\,\vec u_\varphi+\dot z\,\vec k$$
+$$\vec\gamma=(\ddot\rho-\rho\dot\varphi^2)\,\vec u_\rho+(2\dot\rho\dot\varphi+\rho\ddot\varphi)\,\vec u_\varphi+\ddot z\,\vec k$$
+Polar coordinates are the case $z=0$. The relations are $x=\rho\cos\varphi$, $y=\rho\sin\varphi$.</p>
+<figure class="sm"><img src="figs/cyl.svg" alt="cylindrical coordinates"></figure>
+<div class="box trap"><b class="t">Same physics, different letters</b>The copybook calls the cylindrical angle $\varphi$, while the TD and the Devoir call it $\theta$. The formulas are identical.</div>
+
+<h3>Spherical $(r,\theta,\varphi)$</h3>
+<p>$\theta$ is measured from the $z$-axis and $\varphi$ in the $xy$-plane.
+$$x=r\sin\theta\cos\varphi,\quad y=r\sin\theta\sin\varphi,\quad z=r\cos\theta$$
+$$\vec v=\dot r\,\vec u_r+r\dot\theta\,\vec u_\theta+r\sin\theta\,\dot\varphi\,\vec u_\varphi$$
+$$\vec\gamma=(\ddot r-r\dot\theta^2-r\dot\varphi^2\sin^2\theta)\vec u_r+(2\dot r\dot\theta+r\ddot\theta-r\dot\varphi^2\sin\theta\cos\theta)\vec u_\theta+(2\dot r\dot\varphi\sin\theta+2r\dot\theta\dot\varphi\cos\theta+r\ddot\varphi\sin\theta)\vec u_\varphi$$</p>
+<figure class="sm"><img src="figs/sph.svg" alt="spherical coordinates"></figure>
+
+<!-- ================= MOTIONS -->
+<h2 id="motions">6. Study of some motions <span class="tag">copybook p. 9–12</span></h2>
+<h3>MRU and MRUV</h3>
+<p>MRU: $x=vt+x_0$. MRUV: $v=\gamma t+v_0$, $x=\tfrac12\gamma t^2+v_0t+x_0$, and $v^2-v_0^2=2\gamma(x-x_0)$.</p>
+<figure><img src="figs/mru.svg" alt="MRU and MRUV graphs"></figure>
+<h3>Rectilinear sinusoidal motion</h3>
+<p>$$x=x_m\cos(\omega t+\varphi),\qquad v=-x_m\omega\sin(\omega t+\varphi),\qquad \gamma=-\omega^2x\iff\ddot x+\omega^2x=0$$
+The motion is the <em>shadow</em> of a point turning uniformly on a circle, with period $T=2\pi/\omega$.</p>
+<figure><img src="figs/shm.svg" alt="sinusoidal motion as the shadow of circular motion"></figure>
+<h3>Circular motion</h3>
+<p>$s=R\theta$, $v=R\dot\theta$, $\gamma_T=R\ddot\theta$, $\gamma_N=R\dot\theta^2=v^2/R$. If $\dot\theta$ is constant, the motion is uniform. If $\ddot\theta$ is constant, $\theta=\tfrac12\ddot\theta t^2+\dot\theta_0t+\theta_0$.</p>
+<figure class="sm"><img src="figs/circ.svg" alt="circular motion accelerations"></figure>
+<h3>Helical motion</h3>
+<p>With $\rho=a$ and $z=h\theta$: $\vec v=a\dot\theta\,\vec u_\theta+h\dot\theta\,\vec k$, $\tan\alpha=a/h$ (a constant angle with $Oz$), and in the uniform case $R_c=\dfrac{v^3}{\|\vec v\wedge\vec\gamma\|}=\dfrac{a^2+h^2}{a}$.</p>
+<figure class="sm"><img src="figs/helix.svg" alt="helix with velocity decomposition"></figure>
+
+<!-- ================= RELATIVE -->
+<h2 id="relative">7. Relative and absolute motion <span class="tag">copybook p. 12–14</span></h2>
+<figure class="sm"><img src="figs/frames.svg" alt="absolute and relative frames"></figure>
+<p>The unit vectors of the moving frame turn: $\dfrac{d\vec i'}{dt}=\vec\omega\wedge\vec i'$, and the same holds for $\vec j'$ and $\vec k'$.
+$$\vec v_a=\vec v_e+\vec v_r,\qquad \vec v_e=\frac{d\overrightarrow{OO'}}{dt}+\vec\omega\wedge\overrightarrow{O'M}$$
+$$\vec\gamma_a=\vec\gamma_r+\vec\gamma_e+\vec\gamma_c,\qquad \vec\gamma_c=2\,\vec\omega\wedge\vec v_r,\qquad \vec\gamma_e=\frac{d^2\overrightarrow{OO'}}{dt^2}+\dot{\vec\omega}\wedge\overrightarrow{O'M}+\vec\omega\wedge(\vec\omega\wedge\overrightarrow{O'M})$$
+In a <b>translation</b> ($\vec\omega=\vec 0$), $\vec\gamma_c=\vec 0$ and $\vec\gamma_a=\vec\gamma_e+\vec\gamma_r$.</p>
+<figure><img src="figs/coriolis.svg" alt="straight path appears curved in rotating frame"></figure>
+
+<!-- ================= TD -->
+<h2 id="td">TD 1 — Solutions</h2>
+<p>Click an exercise to open its solution. Every answer was checked with a computer algebra system.</p>
+
+<details><summary>Exercise 1 — $\vec u(2x,3,y)$, $\vec v(3,z,y^3)$, $\vec w(y,z,y^3)$</summary>
+<p>$\|\vec u\|=\sqrt{4x^2+9+y^2}$, $\|\vec v\|=\sqrt{9+z^2+y^6}$, $\|\vec w\|=\sqrt{y^2+z^2+y^6}$<br>
+$\vec u\cdot\vec v=6x+3z+y^4$, &nbsp; $\vec v\cdot\vec w=3y+z^2+y^6$<br>
+$\vec u\wedge\vec v=(3y^3-yz)\vec i+(3y-2xy^3)\vec j+(2xz-9)\vec k$<br>
+$\vec v\wedge\vec w=(y^4-3y^3)\vec j+(3z-yz)\vec k$<br>
+$\overrightarrow{\text{rot}}\,\vec u=\vec i$, &nbsp; $\text{div}\,\vec w=0$</p></details>
+
+<details><summary>Exercise 2 — div, rot, grad, Laplacians</summary>
+<p>$\text{div}\,\vec U=6+2z$, &nbsp; $\text{div}\,\vec V=6+e^{y-z}$<br>
+$\overrightarrow{\text{rot}}\,\vec U=\vec 0$, &nbsp; $\overrightarrow{\text{rot}}\,\vec V=(2y+e^{y-z})\vec i-2\vec k$<br>
+$\overrightarrow{\text{grad}}\,f=(2x,\,3y^2,\,4z^3)$<br>
+$\overrightarrow{\text{grad}}\,g=(2xy^3z^4,\,3x^2y^2z^4,\,4x^2y^3z^3)$<br>
+$\overrightarrow{\text{grad}}\,h=(3y^3z^2,\,9xy^2z^2,\,6xy^3z)$<br>
+$\Delta f=24xy^3+24x^3y-7\sin y+3(y^2+z^2)e^{yz}$<br>
+$\Delta\vec U=(2-\sin x)\vec i+36xyz\,\vec j+12e^{2z}\vec k$</p></details>
+
+<details><summary>Exercise 3 — the position vector $\vec r$</summary>
+<p>$\overrightarrow{\text{grad}}\,r=\dfrac{\vec r}{r}=\vec u_r$, &nbsp; $\overrightarrow{\text{grad}}\dfrac1r=-\dfrac{\vec r}{r^3}$, &nbsp; $\text{div}\,\vec r=3$, &nbsp; $\overrightarrow{\text{rot}}\,\vec r=\vec 0$</p></details>
+
+<details><summary>Exercise 4 — $x=\ln t$, $y=t+1/t$</summary>
+<figure class="sm"><img src="figs/ex4.svg" alt="trajectory exercise 4"></figure>
+<p>Trajectory: $y=e^x+e^{-x}$ for $x\ge0$.<br>
+$\vec v=\frac1t\vec i+\big(1-\frac1{t^2}\big)\vec j$, with $v=\dfrac{\sqrt{t^4-t^2+1}}{t^2}$.<br>
+$\vec\gamma=-\frac1{t^2}\vec i+\frac2{t^3}\vec j$, with $\gamma=\dfrac{\sqrt{t^2+4}}{t^3}$.<br>
+$\gamma_T=\dfrac{t^2-2}{t^3\sqrt{t^4-t^2+1}}$: the motion decelerates for $t<\sqrt2$ and accelerates after.</p></details>
+
+<details><summary>Exercise 5 — $x=2t$, $y=4t^2-4t$</summary>
+<figure class="sm"><img src="figs/ex5.svg" alt="parabola exercise 5"></figure>
+<p>The trajectory is the parabola $y=x^2-2x$.<br>
+$v=\sqrt{64t^2-64t+20}$, and $\vec\gamma=8\vec j$ is constant.<br>
+$\gamma_T=\dfrac{64t-32}{\sqrt{64t^2-64t+20}}$, &nbsp; $\gamma_N=\dfrac{16}{\sqrt{64t^2-64t+20}}$, &nbsp; $\rho=\dfrac{(64t^2-64t+20)^{3/2}}{16}$</p>
+<div class="box trap"><b class="t">Correction to the copybook</b>At $t=0$, $\gamma_T\approx-7.16\neq0$, so $\rho=5\sqrt5/2\approx5.59$, not $5/2$. $\gamma_T$ is zero only at $t=1/2$ (the vertex), where $\rho=1/2$.</div></details>
+
+<details><summary>Exercise 6 — polar, cylindrical, spherical</summary>
+<p>$d\overrightarrow{OM}_{\text{cyl}}=d\rho\,\vec u_\rho+\rho\,d\theta\,\vec u_\theta+dz\,\vec k$<br>
+$d\overrightarrow{OM}_{\text{sph}}=dr\,\vec u_r+r\,d\theta\,\vec u_\theta+r\sin\theta\,d\varphi\,\vec u_\varphi$<br>
+$\vec u_r=(\sin\theta\cos\varphi,\,\sin\theta\sin\varphi,\,\cos\theta)$<br>
+$\vec u_\theta=(\cos\theta\cos\varphi,\,\cos\theta\sin\varphi,\,-\sin\theta)$<br>
+$\vec u_\varphi=(-\sin\varphi,\,\cos\varphi,\,0)$</p></details>
+
+<details><summary>Exercise 7 — circle of radius $r_0$, $\theta=\omega t$</summary>
+<p>$\overrightarrow{OM}=r_0\vec e_\rho$, &nbsp; $\vec v=r_0\omega\,\vec e_\theta$, &nbsp; $\vec\gamma=-r_0\omega^2\vec e_\rho$<br>
+$\gamma_T=0$, $\gamma_N=r_0\omega^2$, $\rho=r_0$: uniform circular motion.</p></details>
+
+<details><summary>Exercise 8 — $\rho=R$, $\theta=2t^3$</summary>
+<p>$\vec v=6Rt^2\vec u_\theta$, &nbsp; $\vec\gamma=-36Rt^4\vec u_\rho+12Rt\,\vec u_\theta$, &nbsp; $\gamma=12Rt\sqrt{1+9t^6}$<br>
+In Frenet form, $\vec\gamma=12Rt\,\vec T+36Rt^4\vec N$ and $\rho=R$: accelerated circular motion.</p></details>
+
+<details><summary>Exercise 9 — $r=2a\cos\theta$, $\theta=\omega t$</summary>
+<figure class="sm"><img src="figs/ex9.svg" alt="circle r=2a cos theta"></figure>
+<p>$\vec v=-2a\omega\sin\omega t\,\vec u_r+2a\omega\cos\omega t\,\vec u_\theta$, with $v=2a\omega$.<br>
+$\vec\gamma=-4a\omega^2\cos\omega t\,\vec u_r-4a\omega^2\sin\omega t\,\vec u_\theta$, with $\gamma=4a\omega^2$.<br>
+$\gamma_T=0$, $\gamma_N=4a\omega^2$, $\rho=a$.<br>
+In Cartesian form: $x=a(1+\cos2\omega t)$, $y=a\sin2\omega t$, a circle of centre $(a,0)$ that $M$ goes round at $2\omega$.</p></details>
+
+<!-- ================= DEVOIR -->
+<h2 id="devoir">Devoir — Solutions</h2>
+<details><summary>Exercise 1 (4 pts)</summary>
+<p>$\overrightarrow{\text{rot}}\,\vec U=(2y-2xz)\vec i-6\vec j+(z^2-3x)\vec k$, &nbsp; $\text{div}\,\vec V=e^x-e^{x-y}$<br>
+$\overrightarrow{\text{grad}}\,f=\big(e^x\sin y\ln z,\;e^x\cos y\ln z,\;\frac{e^x\sin y}{z}\big)$<br>
+$\Delta\vec U=(2-\sin x)\vec i+(12xyz^2+4xy^3)\vec j+12e^{2z}\vec k$</p></details>
+
+<details><summary>Exercise 2 (7 pts) — $x=\sqrt2\cos\frac t2$, $y=2\sqrt2\sin\frac t2$</summary>
+<figure class="sm"><img src="figs/dev2.svg" alt="ellipse with acceleration toward O" style="max-width:260px"></figure>
+<p>The trajectory is the ellipse $\dfrac{x^2}{2}+\dfrac{y^2}{8}=1$.<br>
+$\vec v=-\frac{\sqrt2}{2}\sin\frac t2\,\vec i+\sqrt2\cos\frac t2\,\vec j$, with $v=\frac12\sqrt{5+3\cos t}$.<br>
+$\vec\gamma=-\frac{\sqrt2}{4}\cos\frac t2\,\vec i-\frac{\sqrt2}{2}\sin\frac t2\,\vec j$.<br>
+<b>Relation:</b> $\vec\gamma=-\frac14\overrightarrow{OM}$, so the acceleration always points toward $O$ (with $\omega=\tfrac12$).</p></details>
+
+<details><summary>Exercise 3 (9 pts) — $\rho=R$, $\theta=\omega t$, $z=h\theta$</summary>
+<figure class="sm"><img src="figs/helix_dev.svg" alt="uniform helix"></figure>
+<p>$\overrightarrow{OM}=R\cos\omega t\,\vec i+R\sin\omega t\,\vec j+h\omega t\,\vec k$<br>
+In the $xOy$ plane the motion is uniform circular. Along $Oz$ it is uniform rectilinear. Together they give uniform helical motion.<br>
+$\vec v=(-R\omega\sin\omega t,\,R\omega\cos\omega t,\,h\omega)$, with $v=\omega\sqrt{R^2+h^2}$.<br>
+$\vec\gamma=(-R\omega^2\cos\omega t,\,-R\omega^2\sin\omega t,\,0)$, with $\gamma=R\omega^2$.<br>
+$R_c=\dfrac{R^2+h^2}{R}$<br>
+In cylindrical form: $\overrightarrow{OM}=R\vec u_\rho+h\omega t\,\vec k$, $\vec v=R\omega\,\vec u_\theta+h\omega\,\vec k$, $\vec\gamma=-R\omega^2\vec u_\rho$.</p></details>
+
+<!-- ================= SHEET -->
+<h2 id="sheet">The 8 mistakes that cost the most points</h2>
+<ol>
+<li>Forgetting the minus sign on the $\vec j$ term of a determinant.</li>
+<li>Writing a divergence as a vector.</li>
+<li>Treating $\vec u_\rho,\vec u_\varphi$ as constants when differentiating.</li>
+<li>Setting $\gamma_N=\gamma$ when the speed is not constant.</li>
+<li>Differentiating $\vec v$ instead of the speed $v$ to get $\gamma_T$.</li>
+<li>Mixing up $\theta$ and $\varphi$ between the copybook and the TD.</li>
+<li>Using $\overrightarrow{OM}$ instead of $\overrightarrow{O'M}$ in $\vec\omega\wedge\overrightarrow{O'M}$.</li>
+<li>Forgetting the factor 2 in $2\,\vec\omega\wedge\vec v_r$.</li>
+</ol>
+<p>The full formula sheet and the detailed derivations are in the <a href="kinematics-guide.pdf">PDF version</a>.</p>
+</main>
+<footer>Point-particle kinematics · Université de Nouakchott, FST — IPG S3</footer>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
+});
+</script>
+</body>
+</html>
