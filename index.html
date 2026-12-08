@@ -14,6 +14,10 @@
   header{background:var(--navy);color:#fff;padding:2.2rem 1.2rem 1.6rem;text-align:center}
   header h1{margin:0;font-size:2rem;letter-spacing:.3px}
   header p{margin:.4rem 0 0;opacity:.85}
+  .author{display:flex;align-items:center;justify-content:center;gap:.7rem;margin-top:1.1rem;font-family:system-ui,sans-serif}
+  .author img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+  .author small{display:block;opacity:.75;font-size:.75rem;text-transform:uppercase;letter-spacing:.5px}
+  .author b{font-size:1rem}
   header a.pdf{display:inline-block;margin-top:1rem;background:#fff;color:var(--navy);padding:.45rem 1rem;border-radius:4px;text-decoration:none;font-family:system-ui,sans-serif;font-size:.9rem;font-weight:600}
   nav{position:sticky;top:0;background:#fff;border-bottom:1px solid #dde3ee;z-index:10;overflow-x:auto;white-space:nowrap;font-family:system-ui,sans-serif;font-size:.88rem}
   nav a{display:inline-block;padding:.7rem .8rem;color:var(--navy);text-decoration:none}
@@ -46,6 +50,7 @@
 <header>
   <h1>Kinematics of the Point Particle</h1>
   <p>A visual guide to the course (copybook pp. 1–13), TD 1 and the Devoir</p>
+  <div class="author"><img src="author.jpg" alt="Moussa Mohamed Sid’Ahmed"><div style="text-align:left"><small>Prepared by</small><b>Moussa Mohamed Sid’Ahmed</b></div></div>
   <a class="pdf" href="kinematics-guide.pdf">Download the full PDF</a>
 </header>
 <nav>
@@ -251,7 +256,7 @@ In cylindrical form: $\overrightarrow{OM}=R\vec u_\rho+h\omega t\,\vec k$, $\vec
 </ol>
 <p>The full formula sheet and the detailed derivations are in the <a href="kinematics-guide.pdf">PDF version</a>.</p>
 </main>
-<footer>Point-particle kinematics · Université de Nouakchott, FST — IPG S3</footer>
+<footer>Prepared by Moussa Mohamed Sid’Ahmed · Point-particle kinematics · Université de Nouakchott, FST — IPG S3</footer>
 <script>
 document.addEventListener("DOMContentLoaded",function(){
   renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
