@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinématique du point matériel — guide visuel</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root{--navy:#1f3b73;--vel:#e07b00;--acc:#c0392b;--bas:#2e8b57;--pur:#7d3c98;--soft:#f3f6fb;--ink:#1d2433;--muted:#5b6475}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);line-height:1.6;background:#fff}
+  header{background:var(--navy);color:#fff;padding:2.2rem 1.2rem 1.6rem;text-align:center}
+  header h1{margin:0;font-size:2rem;letter-spacing:.3px}
+  header p{margin:.4rem 0 0;opacity:.85}
+  .author{display:flex;align-items:center;justify-content:center;gap:.7rem;margin-top:1.1rem;font-family:system-ui,sans-serif}
+  .author img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+  .author small{display:block;opacity:.75;font-size:.75rem;text-transform:uppercase;letter-spacing:.5px}
+  .author b{font-size:1rem}
+  .lang{font-family:system-ui,sans-serif;font-size:.85rem;margin-bottom:.6rem}
+  .lang a{color:#fff;opacity:.8}
+  header a.pdf{display:inline-block;margin-top:1rem;background:#fff;color:var(--navy);padding:.45rem 1rem;border-radius:4px;text-decoration:none;font-family:system-ui,sans-serif;font-size:.9rem;font-weight:600}
+  nav{position:sticky;top:0;background:#fff;border-bottom:1px solid #dde3ee;z-index:10;overflow-x:auto;white-space:nowrap;font-family:system-ui,sans-serif;font-size:.88rem}
+  nav a{display:inline-block;padding:.7rem .8rem;color:var(--navy);text-decoration:none}
+  nav a:hover{background:var(--soft)}
+  main{max-width:860px;margin:0 auto;padding:1rem 1.2rem 4rem}
+  h2{color:var(--navy);border-bottom:2px solid var(--navy);padding-bottom:.25rem;margin-top:3rem}
+  h3{color:var(--navy);margin-top:2rem}
+  .tag{float:right;font-family:system-ui,sans-serif;font-size:.75rem;color:var(--navy);background:var(--soft);padding:.15rem .5rem;border-radius:3px;margin-top:.35rem}
+  figure{margin:1.2rem 0;text-align:center}
+  figure img{max-width:100%;height:auto}
+  figure.sm img{max-width:420px}
+  .box{border-left:4px solid var(--navy);background:var(--soft);padding:.7rem 1rem;margin:1.2rem 0;border-radius:0 4px 4px 0}
+  .box.trap{border-color:var(--acc);background:#fbefee}
+  .box.method{border-color:var(--bas);background:#eef7f1}
+  .box b.t{display:block;font-family:system-ui,sans-serif;font-size:.8rem;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.2rem}
+  .box.trap b.t{color:var(--acc)} .box.method b.t{color:var(--bas)} .box b.t{color:var(--navy)}
+  .legend span{font-weight:bold}
+  table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}
+  th,td{border-bottom:1px solid #dde3ee;padding:.4rem .5rem;text-align:left}
+  th{color:var(--navy)}
+  details{border:1px solid #dde3ee;border-radius:4px;padding:.4rem .9rem;margin:.8rem 0}
+  details[open]{background:#fcfdff}
+  summary{cursor:pointer;font-weight:bold;color:var(--navy);padding:.2rem 0}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.2rem 0}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:2rem 1rem;border-top:1px solid #dde3ee}
+  @media (max-width:600px){header h1{font-size:1.5rem}.tag{float:none;display:inline-block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="lang"><a href="index.html">EN</a> · <b>FR</b></div>
+  <h1>Cinématique du point matériel</h1>
+  <p>Guide visuel du cours (cahier pp. 1–13), du TD 1 et du Devoir</p>
+  <div class="author"><img src="author.jpg" alt="Moussa Mohamed Sid’Ahmed"><div style="text-align:left"><small>Préparé par</small><b>Moussa Mohamed Sid’Ahmed</b></div></div>
+  <a class="pdf" href="kinematics-guide.pdf">Télécharger le PDF complet (en anglais)</a>
+</header>
+<nav>
+  <a href="#vectors">Vecteurs</a><a href="#operators">Opérateurs</a><a href="#kinematics">Cinématique</a><a href="#frenet">Frenet</a><a href="#coords">Coordonnées</a><a href="#motions">Mouvements</a><a href="#relative">Mouvement relatif</a><a href="#td">TD 1</a><a href="#devoir">Devoir</a><a href="#sheet">Erreurs à éviter</a>
+</nav>
+<main>
+
+<div class="box">
+<b class="t">Comment lire ce guide</b>
+Les notations suivent le cahier : l’accélération est $\vec\gamma$, le produit vectoriel est $\wedge$ et la base de Frenet est $(\vec T,\vec N)$. Un point désigne une dérivée par rapport au temps : $\dot\theta=\theta'$.
+<div class="legend">Couleurs dans tous les dessins : <span style="color:var(--navy)">bleu = position</span>, <span style="color:var(--vel)">orange = vitesse</span>, <span style="color:var(--acc)">rouge = accélération</span>, <span style="color:var(--bas)">vert</span>/<span style="color:var(--pur)">violet</span> = vecteurs de base.</div>
+</div>
+
+<h2 id="vectors">1. Opérations sur les vecteurs <span class="tag">cahier p. 1–2</span></h2>
+<h3>Produit scalaire</h3>
+<p>$$\vec u\cdot\vec v=uv\cos\alpha=x_1x_2+y_1y_2+z_1z_2$$
+Le produit scalaire est la longueur de $\vec u$ multipliée par l’<em>ombre</em> de $\vec v$ sur lui. Deux vecteurs perpendiculaires n’ont pas d’ombre : leur produit scalaire vaut $0$.</p>
+<figure class="sm"><img src="figs-fr/dot.svg" alt="produit scalaire comme projection"></figure>
+
+<h3>Produit vectoriel</h3>
+<p>$\vec u\wedge\vec v$ est perpendiculaire aux deux vecteurs (règle de la main droite), et sa norme $uv\sin\alpha$ est l’aire du parallélogramme construit sur eux.</p>
+<figure class="sm"><img src="figs-fr/cross.svg" alt="produit vectoriel"></figure>
+<div class="box method"><b class="t">Méthode : le déterminant</b>
+$$\vec u\wedge\vec v=\begin{vmatrix}\vec i&\vec j&\vec k\\x_1&y_1&z_1\\x_2&y_2&z_2\end{vmatrix}=(y_1z_2-z_1y_2)\vec i-(x_1z_2-z_1x_2)\vec j+(x_1y_2-y_1x_2)\vec k$$
+Attention au signe moins devant $\vec j$. Exemple du cahier : $(1,3,2)\wedge(2,-1,2)=8\vec i+2\vec j-7\vec k$, de norme $\sqrt{117}$. ✓</div>
+
+<h3>Produit mixte et double produit vectoriel</h3>
+<p>$|\vec v_1\cdot(\vec v_2\wedge\vec v_3)|$ est le <b>volume</b> du parallélépipède construit sur les trois vecteurs ; il est donc inchangé par permutation circulaire. S’il vaut $0$, les vecteurs sont coplanaires.
+$$\vec a\wedge(\vec b\wedge\vec c)=(\vec a\cdot\vec c)\,\vec b-(\vec a\cdot\vec b)\,\vec c$$</p>
+<figure class="sm"><img src="figs-fr/mixed.svg" alt="produit mixte : volume"></figure>
+
+<h2 id="operators">2. grad, div, rot, laplacien <span class="tag">cahier p. 2–4</span></h2>
+<p>Les quatre opérateurs viennent de $\vec\nabla=\partial_x\vec i+\partial_y\vec j+\partial_z\vec k$.</p>
+<table>
+<tr><th>Opérateur</th><th>Donne</th><th>Signification</th></tr>
+<tr><td>$\overrightarrow{\text{grad}}\,f=(\partial_xf,\partial_yf,\partial_zf)$</td><td>un vecteur</td><td>direction de plus forte croissance</td></tr>
+<tr><td>$\text{div}\,\vec v=\partial_xv_x+\partial_yv_y+\partial_zv_z$</td><td>un scalaire</td><td>flux sortant (intensité de source)</td></tr>
+<tr><td>$\overrightarrow{\text{rot}}\,\vec v=\vec\nabla\wedge\vec v$</td><td>un vecteur</td><td>tourbillon local</td></tr>
+<tr><td>$\Delta f=\partial_x^2f+\partial_y^2f+\partial_z^2f$</td><td>un scalaire</td><td>$f$ comparée à ses voisines</td></tr>
+</table>
+<figure class="sm"><img src="figs-fr/grad.svg" alt="gradient perpendiculaire aux lignes de niveau"></figure>
+<figure><img src="figs-fr/divcurl.svg" alt="champs de divergence et de rotationnel"></figure>
+<div class="box method"><b class="t">Méthode : rot sans erreur</b>
+$$\overrightarrow{\text{rot}}\,\vec v=\Big(\tfrac{\partial v_z}{\partial y}-\tfrac{\partial v_y}{\partial z}\Big)\vec i+\Big(\tfrac{\partial v_x}{\partial z}-\tfrac{\partial v_z}{\partial x}\Big)\vec j+\Big(\tfrac{\partial v_y}{\partial x}-\tfrac{\partial v_x}{\partial y}\Big)\vec k$$
+Le laplacien vectoriel applique $\Delta$ à chaque composante : $\Delta\vec v=(\Delta v_x,\Delta v_y,\Delta v_z)$.</div>
+<div class="box trap"><b class="t">Piège d’examen</b>Une divergence est un <b>scalaire</b> : elle ne contient jamais $\vec i,\vec j,\vec k$. Dans une dérivée partielle, toutes les autres variables sont des constantes : $\partial_y e^{yz}=z\,e^{yz}$.</div>
+
+<h2 id="kinematics">3. Position, vitesse, accélération <span class="tag">cahier p. 4</span></h2>
+<p>$$\overrightarrow{OM}=x\vec i+y\vec j+z\vec k,\qquad \vec v=\frac{d\overrightarrow{OM}}{dt},\qquad \vec\gamma=\frac{d\vec v}{dt}=\frac{d^2\overrightarrow{OM}}{dt^2}$$
+Quand $\Delta t\to0$, la corde $M_1M_2$ devient la tangente : $\vec v$ est <b>toujours tangent</b> à la trajectoire. Pour obtenir l’équation de la trajectoire, on élimine $t$.</p>
+<figure class="sm"><img src="figs-fr/traj.svg" alt="vitesse moyenne et vitesse instantanée"></figure>
+<div class="box"><b class="t">Accéléré ou décéléré ?</b>Regardez le signe de $\vec v\cdot\vec\gamma$ : positif, le mouvement est accéléré ; négatif, il est décéléré.</div>
+
+<h2 id="frenet">4. Repère de Frenet <span class="tag">cahier p. 5</span></h2>
+<p>$$\vec v=v\,\vec T,\qquad \vec\gamma=\underbrace{\frac{dv}{dt}}_{\gamma_T}\vec T+\underbrace{\frac{v^2}{\rho}}_{\gamma_N}\vec N$$
+$\gamma_T$ modifie la <b>vitesse</b> (en norme) et $\gamma_N$ modifie la <b>direction</b>. $\vec N$ pointe vers l’intérieur de la courbe, vers le centre du cercle osculateur de rayon $\rho$.</p>
+<figure class="sm"><img src="figs-fr/frenet.svg" alt="repère de Frenet et cercle osculateur"></figure>
+<div class="box method"><b class="t">Méthode</b>
+$\gamma_T=\dfrac{dv}{dt}=\dfrac{\vec v\cdot\vec\gamma}{v}$, &nbsp; $\gamma_N=\sqrt{\gamma^2-\gamma_T^2}=\dfrac{\|\vec v\wedge\vec\gamma\|}{v}$, &nbsp; $\rho=\dfrac{v^2}{\gamma_N}=\dfrac{v^3}{\|\vec v\wedge\vec\gamma\|}$</div>
+
+<h2 id="coords">5. Systèmes de coordonnées <span class="tag">cahier p. 5–8</span></h2>
+<h3>Polaires et cylindriques : la base tourne</h3>
+<figure><img src="figs-fr/polar.svg" alt="base polaire et sa dérivée"></figure>
+<div class="box"><b class="t">L’astuce à retenir</b>
+$$\frac{d\vec u_\rho}{dt}=\dot\varphi\,\vec u_\varphi,\qquad \frac{d\vec u_\varphi}{dt}=-\dot\varphi\,\vec u_\rho$$
+Dériver un vecteur unitaire le fait tourner de $+90^\circ$ et le multiplie par la vitesse angulaire.</div>
+<p>$$\overrightarrow{OM}=\rho\,\vec u_\rho+z\,\vec k,\qquad \vec v=\dot\rho\,\vec u_\rho+\rho\dot\varphi\,\vec u_\varphi+\dot z\,\vec k$$
+$$\vec\gamma=(\ddot\rho-\rho\dot\varphi^2)\,\vec u_\rho+(2\dot\rho\dot\varphi+\rho\ddot\varphi)\,\vec u_\varphi+\ddot z\,\vec k$$
+Les coordonnées polaires correspondent au cas $z=0$. Les relations sont $x=\rho\cos\varphi$, $y=\rho\sin\varphi$.</p>
+<figure class="sm"><img src="figs-fr/cyl.svg" alt="coordonnées cylindriques"></figure>
+<div class="box trap"><b class="t">Mêmes formules, autres lettres</b>Le cahier note $\varphi$ l’angle cylindrique, tandis que le TD et le Devoir le notent $\theta$. Les formules sont identiques.</div>
+
+<h3>Sphériques $(r,\theta,\varphi)$</h3>
+<p>$\theta$ est mesuré depuis l’axe $z$ et $\varphi$ dans le plan $xy$.
+$$x=r\sin\theta\cos\varphi,\quad y=r\sin\theta\sin\varphi,\quad z=r\cos\theta$$
+$$\vec v=\dot r\,\vec u_r+r\dot\theta\,\vec u_\theta+r\sin\theta\,\dot\varphi\,\vec u_\varphi$$
+$$\vec\gamma=(\ddot r-r\dot\theta^2-r\dot\varphi^2\sin^2\theta)\vec u_r+(2\dot r\dot\theta+r\ddot\theta-r\dot\varphi^2\sin\theta\cos\theta)\vec u_\theta+(2\dot r\dot\varphi\sin\theta+2r\dot\theta\dot\varphi\cos\theta+r\ddot\varphi\sin\theta)\vec u_\varphi$$</p>
+<figure class="sm"><img src="figs-fr/sph.svg" alt="coordonnées sphériques"></figure>
+
+<h2 id="motions">6. Étude de quelques mouvements <span class="tag">cahier p. 9–12</span></h2>
+<h3>MRU et MRUV</h3>
+<p>MRU : $x=vt+x_0$. MRUV : $v=\gamma t+v_0$, $x=\tfrac12\gamma t^2+v_0t+x_0$ et $v^2-v_0^2=2\gamma(x-x_0)$.</p>
+<figure><img src="figs-fr/mru.svg" alt="graphes du MRU et du MRUV"></figure>
+<h3>Mouvement rectiligne sinusoïdal</h3>
+<p>$$x=x_m\cos(\omega t+\varphi),\qquad v=-x_m\omega\sin(\omega t+\varphi),\qquad \gamma=-\omega^2x\iff\ddot x+\omega^2x=0$$
+Ce mouvement est l’<em>ombre</em> d’un point qui tourne uniformément sur un cercle, de période $T=2\pi/\omega$.</p>
+<figure><img src="figs-fr/shm.svg" alt="mouvement sinusoïdal : ombre d’un mouvement circulaire"></figure>
+<h3>Mouvement circulaire</h3>
+<p>$s=R\theta$, $v=R\dot\theta$, $\gamma_T=R\ddot\theta$, $\gamma_N=R\dot\theta^2=v^2/R$. Si $\dot\theta$ est constant, le mouvement est uniforme. Si $\ddot\theta$ est constant, $\theta=\tfrac12\ddot\theta t^2+\dot\theta_0t+\theta_0$.</p>
+<figure class="sm"><img src="figs-fr/circ.svg" alt="accélérations du mouvement circulaire"></figure>
+<h3>Mouvement hélicoïdal</h3>
+<p>Avec $\rho=a$ et $z=h\theta$ : $\vec v=a\dot\theta\,\vec u_\theta+h\dot\theta\,\vec k$, $\tan\alpha=a/h$ (angle constant avec $Oz$) et, dans le cas uniforme, $R_c=\dfrac{v^3}{\|\vec v\wedge\vec\gamma\|}=\dfrac{a^2+h^2}{a}$.</p>
+<figure class="sm"><img src="figs-fr/helix.svg" alt="hélice et décomposition de la vitesse"></figure>
+
+<h2 id="relative">7. Mouvement relatif et absolu <span class="tag">cahier p. 12–14</span></h2>
+<figure class="sm"><img src="figs-fr/frames.svg" alt="repères absolu et relatif"></figure>
+<p>Les vecteurs unitaires du repère mobile tournent : $\dfrac{d\vec i'}{dt}=\vec\omega\wedge\vec i'$, et de même pour $\vec j'$ et $\vec k'$.
+$$\vec v_a=\vec v_e+\vec v_r,\qquad \vec v_e=\frac{d\overrightarrow{OO'}}{dt}+\vec\omega\wedge\overrightarrow{O'M}$$
+$$\vec\gamma_a=\vec\gamma_r+\vec\gamma_e+\vec\gamma_c,\qquad \vec\gamma_c=2\,\vec\omega\wedge\vec v_r,\qquad \vec\gamma_e=\frac{d^2\overrightarrow{OO'}}{dt^2}+\dot{\vec\omega}\wedge\overrightarrow{O'M}+\vec\omega\wedge(\vec\omega\wedge\overrightarrow{O'M})$$
+Dans une <b>translation</b> ($\vec\omega=\vec 0$), $\vec\gamma_c=\vec 0$ et $\vec\gamma_a=\vec\gamma_e+\vec\gamma_r$.</p>
+<figure><img src="figs-fr/coriolis.svg" alt="une trajectoire droite paraît courbe dans un repère tournant"></figure>
+
+<h2 id="td">TD 1 — Corrigé</h2>
+<p>Cliquez sur un exercice pour ouvrir sa solution. Chaque réponse a été vérifiée avec un logiciel de calcul formel.</p>
+
+<details><summary>Exercice 1 — $\vec u(2x,3,y)$, $\vec v(3,z,y^3)$, $\vec w(y,z,y^3)$</summary>
+<p>$\|\vec u\|=\sqrt{4x^2+9+y^2}$, $\|\vec v\|=\sqrt{9+z^2+y^6}$, $\|\vec w\|=\sqrt{y^2+z^2+y^6}$<br>
+$\vec u\cdot\vec v=6x+3z+y^4$, &nbsp; $\vec v\cdot\vec w=3y+z^2+y^6$<br>
+$\vec u\wedge\vec v=(3y^3-yz)\vec i+(3y-2xy^3)\vec j+(2xz-9)\vec k$<br>
+$\vec v\wedge\vec w=(y^4-3y^3)\vec j+(3z-yz)\vec k$<br>
+$\overrightarrow{\text{rot}}\,\vec u=\vec i$, &nbsp; $\text{div}\,\vec w=0$</p></details>
+
+<details><summary>Exercice 2 — div, rot, grad, laplaciens</summary>
+<p>$\text{div}\,\vec U=6+2z$, &nbsp; $\text{div}\,\vec V=6+e^{y-z}$<br>
+$\overrightarrow{\text{rot}}\,\vec U=\vec 0$, &nbsp; $\overrightarrow{\text{rot}}\,\vec V=(2y+e^{y-z})\vec i-2\vec k$<br>
+$\overrightarrow{\text{grad}}\,f=(2x,\,3y^2,\,4z^3)$<br>
+$\overrightarrow{\text{grad}}\,g=(2xy^3z^4,\,3x^2y^2z^4,\,4x^2y^3z^3)$<br>
+$\overrightarrow{\text{grad}}\,h=(3y^3z^2,\,9xy^2z^2,\,6xy^3z)$<br>
+$\Delta f=24xy^3+24x^3y-7\sin y+3(y^2+z^2)e^{yz}$<br>
+$\Delta\vec U=(2-\sin x)\vec i+36xyz\,\vec j+12e^{2z}\vec k$</p></details>
+
+<details><summary>Exercice 3 — le vecteur position $\vec r$</summary>
+<p>$\overrightarrow{\text{grad}}\,r=\dfrac{\vec r}{r}=\vec u_r$, &nbsp; $\overrightarrow{\text{grad}}\dfrac1r=-\dfrac{\vec r}{r^3}$, &nbsp; $\text{div}\,\vec r=3$, &nbsp; $\overrightarrow{\text{rot}}\,\vec r=\vec 0$</p></details>
+
+<details><summary>Exercice 4 — $x=\ln t$, $y=t+1/t$</summary>
+<figure class="sm"><img src="figs-fr/ex4.svg" alt="trajectoire de l’exercice 4"></figure>
+<p>Trajectoire : $y=e^x+e^{-x}$ pour $x\ge0$.<br>
+$\vec v=\frac1t\vec i+\big(1-\frac1{t^2}\big)\vec j$, avec $v=\dfrac{\sqrt{t^4-t^2+1}}{t^2}$.<br>
+$\vec\gamma=-\frac1{t^2}\vec i+\frac2{t^3}\vec j$, avec $\gamma=\dfrac{\sqrt{t^2+4}}{t^3}$.<br>
+$\gamma_T=\dfrac{t^2-2}{t^3\sqrt{t^4-t^2+1}}$ : le mouvement est décéléré pour $t<\sqrt2$ et accéléré ensuite.</p></details>
+
+<details><summary>Exercice 5 — $x=2t$, $y=4t^2-4t$</summary>
+<figure class="sm"><img src="figs-fr/ex5.svg" alt="parabole de l’exercice 5"></figure>
+<p>La trajectoire est la parabole $y=x^2-2x$.<br>
+$v=\sqrt{64t^2-64t+20}$, et $\vec\gamma=8\vec j$ est constant.<br>
+$\gamma_T=\dfrac{64t-32}{\sqrt{64t^2-64t+20}}$, &nbsp; $\gamma_N=\dfrac{16}{\sqrt{64t^2-64t+20}}$, &nbsp; $\rho=\dfrac{(64t^2-64t+20)^{3/2}}{16}$</p>
+<div class="box trap"><b class="t">Correction du cahier</b>À $t=0$, $\gamma_T\approx-7{,}16\neq0$, donc $\rho=5\sqrt5/2\approx5{,}59$ et non $5/2$. $\gamma_T$ ne s’annule qu’à $t=1/2$ (le sommet), où $\rho=1/2$.</div></details>
+
+<details><summary>Exercice 6 — polaires, cylindriques, sphériques</summary>
+<p>$d\overrightarrow{OM}_{\text{cyl}}=d\rho\,\vec u_\rho+\rho\,d\theta\,\vec u_\theta+dz\,\vec k$<br>
+$d\overrightarrow{OM}_{\text{sph}}=dr\,\vec u_r+r\,d\theta\,\vec u_\theta+r\sin\theta\,d\varphi\,\vec u_\varphi$<br>
+$\vec u_r=(\sin\theta\cos\varphi,\,\sin\theta\sin\varphi,\,\cos\theta)$<br>
+$\vec u_\theta=(\cos\theta\cos\varphi,\,\cos\theta\sin\varphi,\,-\sin\theta)$<br>
+$\vec u_\varphi=(-\sin\varphi,\,\cos\varphi,\,0)$</p></details>
+
+<details><summary>Exercice 7 — cercle de rayon $r_0$, $\theta=\omega t$</summary>
+<p>$\overrightarrow{OM}=r_0\vec e_\rho$, &nbsp; $\vec v=r_0\omega\,\vec e_\theta$, &nbsp; $\vec\gamma=-r_0\omega^2\vec e_\rho$<br>
+$\gamma_T=0$, $\gamma_N=r_0\omega^2$, $\rho=r_0$ : mouvement circulaire uniforme.</p></details>
+
+<details><summary>Exercice 8 — $\rho=R$, $\theta=2t^3$</summary>
+<p>$\vec v=6Rt^2\vec u_\theta$, &nbsp; $\vec\gamma=-36Rt^4\vec u_\rho+12Rt\,\vec u_\theta$, &nbsp; $\gamma=12Rt\sqrt{1+9t^6}$<br>
+En base de Frenet, $\vec\gamma=12Rt\,\vec T+36Rt^4\vec N$ et $\rho=R$ : mouvement circulaire accéléré.</p></details>
+
+<details><summary>Exercice 9 — $r=2a\cos\theta$, $\theta=\omega t$</summary>
+<figure class="sm"><img src="figs-fr/ex9.svg" alt="cercle r=2a cos theta"></figure>
+<p>$\vec v=-2a\omega\sin\omega t\,\vec u_r+2a\omega\cos\omega t\,\vec u_\theta$, avec $v=2a\omega$.<br>
+$\vec\gamma=-4a\omega^2\cos\omega t\,\vec u_r-4a\omega^2\sin\omega t\,\vec u_\theta$, avec $\gamma=4a\omega^2$.<br>
+$\gamma_T=0$, $\gamma_N=4a\omega^2$, $\rho=a$.<br>
+En cartésiennes : $x=a(1+\cos2\omega t)$, $y=a\sin2\omega t$, un cercle de centre $(a,0)$ que $M$ parcourt à la vitesse angulaire $2\omega$.</p></details>
+
+<h2 id="devoir">Devoir — Corrigé</h2>
+<details><summary>Exercice 1 (4 pts)</summary>
+<p>$\overrightarrow{\text{rot}}\,\vec U=(2y-2xz)\vec i-6\vec j+(z^2-3x)\vec k$, &nbsp; $\text{div}\,\vec V=e^x-e^{x-y}$<br>
+$\overrightarrow{\text{grad}}\,f=\big(e^x\sin y\ln z,\;e^x\cos y\ln z,\;\frac{e^x\sin y}{z}\big)$<br>
+$\Delta\vec U=(2-\sin x)\vec i+(12xyz^2+4xy^3)\vec j+12e^{2z}\vec k$</p></details>
+
+<details><summary>Exercice 2 (7 pts) — $x=\sqrt2\cos\frac t2$, $y=2\sqrt2\sin\frac t2$</summary>
+<figure class="sm"><img src="figs-fr/dev2.svg" alt="ellipse et accélération dirigée vers O" style="max-width:260px"></figure>
+<p>La trajectoire est l’ellipse $\dfrac{x^2}{2}+\dfrac{y^2}{8}=1$.<br>
+$\vec v=-\frac{\sqrt2}{2}\sin\frac t2\,\vec i+\sqrt2\cos\frac t2\,\vec j$, avec $v=\frac12\sqrt{5+3\cos t}$.<br>
+$\vec\gamma=-\frac{\sqrt2}{4}\cos\frac t2\,\vec i-\frac{\sqrt2}{2}\sin\frac t2\,\vec j$.<br>
+<b>Relation :</b> $\vec\gamma=-\frac14\overrightarrow{OM}$, donc l’accélération est toujours dirigée vers $O$ (avec $\omega=\tfrac12$).</p></details>
+
+<details><summary>Exercice 3 (9 pts) — $\rho=R$, $\theta=\omega t$, $z=h\theta$</summary>
+<figure class="sm"><img src="figs-fr/helix_dev.svg" alt="hélice uniforme"></figure>
+<p>$\overrightarrow{OM}=R\cos\omega t\,\vec i+R\sin\omega t\,\vec j+h\omega t\,\vec k$<br>
+Dans le plan $xOy$, le mouvement est circulaire uniforme. Selon $Oz$, il est rectiligne uniforme. Ensemble, ils donnent un mouvement hélicoïdal uniforme.<br>
+$\vec v=(-R\omega\sin\omega t,\,R\omega\cos\omega t,\,h\omega)$, avec $v=\omega\sqrt{R^2+h^2}$.<br>
+$\vec\gamma=(-R\omega^2\cos\omega t,\,-R\omega^2\sin\omega t,\,0)$, avec $\gamma=R\omega^2$.<br>
+$R_c=\dfrac{R^2+h^2}{R}$<br>
+En cylindriques : $\overrightarrow{OM}=R\vec u_\rho+h\omega t\,\vec k$, $\vec v=R\omega\,\vec u_\theta+h\omega\,\vec k$, $\vec\gamma=-R\omega^2\vec u_\rho$.</p></details>
+
+<h2 id="sheet">Les 8 erreurs qui coûtent le plus de points</h2>
+<ol>
+<li>Oublier le signe moins devant le terme en $\vec j$ d’un déterminant.</li>
+<li>Écrire une divergence sous forme de vecteur.</li>
+<li>Traiter $\vec u_\rho,\vec u_\varphi$ comme des constantes en dérivant.</li>
+<li>Poser $\gamma_N=\gamma$ quand la vitesse n’est pas constante.</li>
+<li>Dériver le vecteur $\vec v$ au lieu de la norme $v$ pour obtenir $\gamma_T$.</li>
+<li>Confondre $\theta$ et $\varphi$ entre le cahier et le TD.</li>
+<li>Utiliser $\overrightarrow{OM}$ au lieu de $\overrightarrow{O'M}$ dans $\vec\omega\wedge\overrightarrow{O'M}$.</li>
+<li>Oublier le facteur 2 dans $2\,\vec\omega\wedge\vec v_r$.</li>
+</ol>
+<p>La fiche de formules complète et les démonstrations détaillées sont dans la <a href="kinematics-guide.pdf">version PDF</a> (rédigée en anglais).</p>
+</main>
+<footer>Préparé par Moussa Mohamed Sid’Ahmed · Cinématique du point matériel · Université de Nouakchott, FST — IPG S3</footer>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
+});
+</script>
+</body>
+</html>
